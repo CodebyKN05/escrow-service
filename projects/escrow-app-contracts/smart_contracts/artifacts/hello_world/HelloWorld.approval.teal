@@ -1,0 +1,493 @@
+#pragma version 11
+#pragma typetrack false
+
+// @algorandfoundation/algorand-typescript/arc4/index.d.ts::Contract.approvalProgram() -> uint64:
+main:
+    intcblock 0 1 2 5
+    bytecblock "status" "amount" "buyer" "seller"
+    txn ApplicationID
+    bnz main_after_if_else@2
+    // smart_contracts/hello_world/contract.algo.ts:5-8
+    // buyer = algots.GlobalState<algots.bytes>({
+    //   key: 'buyer',
+    //   initialValue: algots.Bytes(),
+    // })
+    bytec_2 // "buyer"
+    // smart_contracts/hello_world/contract.algo.ts:7
+    // initialValue: algots.Bytes(),
+    pushbytes 0x
+    // smart_contracts/hello_world/contract.algo.ts:5-8
+    // buyer = algots.GlobalState<algots.bytes>({
+    //   key: 'buyer',
+    //   initialValue: algots.Bytes(),
+    // })
+    app_global_put
+    // smart_contracts/hello_world/contract.algo.ts:10-13
+    // seller = algots.GlobalState<algots.bytes>({
+    //   key: 'seller',
+    //   initialValue: algots.Bytes(),
+    // })
+    bytec_3 // "seller"
+    // smart_contracts/hello_world/contract.algo.ts:12
+    // initialValue: algots.Bytes(),
+    pushbytes 0x
+    // smart_contracts/hello_world/contract.algo.ts:10-13
+    // seller = algots.GlobalState<algots.bytes>({
+    //   key: 'seller',
+    //   initialValue: algots.Bytes(),
+    // })
+    app_global_put
+    // smart_contracts/hello_world/contract.algo.ts:15-18
+    // amount = algots.GlobalState<algots.uint64>({
+    //   key: 'amount',
+    //   initialValue: algots.Uint64(0),
+    // })
+    bytec_1 // "amount"
+    // smart_contracts/hello_world/contract.algo.ts:17
+    // initialValue: algots.Uint64(0),
+    intc_0 // 0
+    // smart_contracts/hello_world/contract.algo.ts:15-18
+    // amount = algots.GlobalState<algots.uint64>({
+    //   key: 'amount',
+    //   initialValue: algots.Uint64(0),
+    // })
+    app_global_put
+    // smart_contracts/hello_world/contract.algo.ts:20-23
+    // status = algots.GlobalState<algots.uint64>({
+    //   key: 'status',
+    //   initialValue: algots.Uint64(0),
+    // })
+    bytec_0 // "status"
+    // smart_contracts/hello_world/contract.algo.ts:22
+    // initialValue: algots.Uint64(0),
+    intc_0 // 0
+    // smart_contracts/hello_world/contract.algo.ts:20-23
+    // status = algots.GlobalState<algots.uint64>({
+    //   key: 'status',
+    //   initialValue: algots.Uint64(0),
+    // })
+    app_global_put
+
+main_after_if_else@2:
+    // smart_contracts/hello_world/contract.algo.ts:4
+    // export class HelloWorld extends Contract {
+    txn NumAppArgs
+    bz main___algots__.defaultCreate@15
+    txn OnCompletion
+    !
+    assert // OnCompletion must be NoOp
+    txn ApplicationID
+    assert
+    pushbytess 0x030cc9a9 0x3a412a43 0x24a773f0 0x1a7fdf19 0x61f2f8fa 0x209555f2 // method "createOrder(byte[],byte[],uint64)string", method "markFunded()string", method "markDelivered()string", method "confirmReceipt()string", method "refundBuyer()string", method "raiseDispute()string"
+    txna ApplicationArgs 0
+    match createOrder markFunded markDelivered confirmReceipt refundBuyer raiseDispute
+    err
+
+main___algots__.defaultCreate@15:
+    // smart_contracts/hello_world/contract.algo.ts:4
+    // export class HelloWorld extends Contract {
+    txn OnCompletion
+    !
+    txn ApplicationID
+    !
+    &&
+    assert // OnCompletion must be NoOp && can only call when creating
+    intc_1 // 1
+    return
+
+
+// smart_contracts/hello_world/contract.algo.ts::HelloWorld.createOrder[routing]() -> void:
+createOrder:
+    // smart_contracts/hello_world/contract.algo.ts:25
+    // createOrder(buyer: algots.bytes, seller: algots.bytes, amount: algots.uint64): string {
+    txna ApplicationArgs 1
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_2 // 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    extract 2 0
+    txna ApplicationArgs 2
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_2 // 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    extract 2 0
+    txna ApplicationArgs 3
+    dup
+    len
+    pushint 8 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    // smart_contracts/hello_world/contract.algo.ts:5-8
+    // buyer = algots.GlobalState<algots.bytes>({
+    //   key: 'buyer',
+    //   initialValue: algots.Bytes(),
+    // })
+    bytec_2 // "buyer"
+    // smart_contracts/hello_world/contract.algo.ts:26
+    // this.buyer.value = buyer
+    uncover 3
+    app_global_put
+    // smart_contracts/hello_world/contract.algo.ts:10-13
+    // seller = algots.GlobalState<algots.bytes>({
+    //   key: 'seller',
+    //   initialValue: algots.Bytes(),
+    // })
+    bytec_3 // "seller"
+    // smart_contracts/hello_world/contract.algo.ts:27
+    // this.seller.value = seller
+    uncover 2
+    app_global_put
+    // smart_contracts/hello_world/contract.algo.ts:15-18
+    // amount = algots.GlobalState<algots.uint64>({
+    //   key: 'amount',
+    //   initialValue: algots.Uint64(0),
+    // })
+    bytec_1 // "amount"
+    // smart_contracts/hello_world/contract.algo.ts:28
+    // this.amount.value = amount
+    swap
+    app_global_put
+    // smart_contracts/hello_world/contract.algo.ts:20-23
+    // status = algots.GlobalState<algots.uint64>({
+    //   key: 'status',
+    //   initialValue: algots.Uint64(0),
+    // })
+    bytec_0 // "status"
+    // smart_contracts/hello_world/contract.algo.ts:29
+    // this.status.value = algots.Uint64(0)
+    intc_0 // 0
+    app_global_put
+    // smart_contracts/hello_world/contract.algo.ts:25
+    // createOrder(buyer: algots.bytes, seller: algots.bytes, amount: algots.uint64): string {
+    pushbytes 0x151f7c75000d4f524445525f43524541544544
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts/hello_world/contract.algo.ts::HelloWorld.markFunded[routing]() -> void:
+markFunded:
+    // smart_contracts/hello_world/contract.algo.ts:34
+    // algots.assert(this.status.value === algots.Uint64(0), 'Invalid state')
+    intc_0 // 0
+    // smart_contracts/hello_world/contract.algo.ts:20-23
+    // status = algots.GlobalState<algots.uint64>({
+    //   key: 'status',
+    //   initialValue: algots.Uint64(0),
+    // })
+    bytec_0 // "status"
+    // smart_contracts/hello_world/contract.algo.ts:34
+    // algots.assert(this.status.value === algots.Uint64(0), 'Invalid state')
+    app_global_get_ex
+    assert // check GlobalState exists
+    !
+    assert // Invalid state
+    // smart_contracts/hello_world/contract.algo.ts:20-23
+    // status = algots.GlobalState<algots.uint64>({
+    //   key: 'status',
+    //   initialValue: algots.Uint64(0),
+    // })
+    bytec_0 // "status"
+    // smart_contracts/hello_world/contract.algo.ts:35
+    // this.status.value = algots.Uint64(1)
+    intc_1 // 1
+    app_global_put
+    // smart_contracts/hello_world/contract.algo.ts:33
+    // markFunded(): string {
+    pushbytes 0x151f7c75000646554e444544
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts/hello_world/contract.algo.ts::HelloWorld.markDelivered[routing]() -> void:
+markDelivered:
+    // smart_contracts/hello_world/contract.algo.ts:40
+    // algots.assert(this.status.value === algots.Uint64(1), 'Not funded')
+    intc_0 // 0
+    // smart_contracts/hello_world/contract.algo.ts:20-23
+    // status = algots.GlobalState<algots.uint64>({
+    //   key: 'status',
+    //   initialValue: algots.Uint64(0),
+    // })
+    bytec_0 // "status"
+    // smart_contracts/hello_world/contract.algo.ts:40
+    // algots.assert(this.status.value === algots.Uint64(1), 'Not funded')
+    app_global_get_ex
+    assert // check GlobalState exists
+    intc_1 // 1
+    ==
+    assert // Not funded
+    // smart_contracts/hello_world/contract.algo.ts:20-23
+    // status = algots.GlobalState<algots.uint64>({
+    //   key: 'status',
+    //   initialValue: algots.Uint64(0),
+    // })
+    bytec_0 // "status"
+    // smart_contracts/hello_world/contract.algo.ts:41
+    // this.status.value = algots.Uint64(2)
+    intc_2 // 2
+    app_global_put
+    // smart_contracts/hello_world/contract.algo.ts:39
+    // markDelivered(): string {
+    pushbytes 0x151f7c75000944454c495645524544
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts/hello_world/contract.algo.ts::HelloWorld.confirmReceipt[routing]() -> void:
+confirmReceipt:
+    // smart_contracts/hello_world/contract.algo.ts:46
+    // algots.assert(this.status.value === algots.Uint64(2), 'Not delivered')
+    intc_0 // 0
+    // smart_contracts/hello_world/contract.algo.ts:20-23
+    // status = algots.GlobalState<algots.uint64>({
+    //   key: 'status',
+    //   initialValue: algots.Uint64(0),
+    // })
+    bytec_0 // "status"
+    // smart_contracts/hello_world/contract.algo.ts:46
+    // algots.assert(this.status.value === algots.Uint64(2), 'Not delivered')
+    app_global_get_ex
+    assert // check GlobalState exists
+    intc_2 // 2
+    ==
+    assert // Not delivered
+    // smart_contracts/hello_world/contract.algo.ts:48-53
+    // algots.itxn
+    //   .payment({
+    //     receiver: this.seller.value,
+    //     amount: this.amount.value,
+    //   })
+    //   .submit()
+    itxn_begin
+    // smart_contracts/hello_world/contract.algo.ts:50
+    // receiver: this.seller.value,
+    intc_0 // 0
+    // smart_contracts/hello_world/contract.algo.ts:10-13
+    // seller = algots.GlobalState<algots.bytes>({
+    //   key: 'seller',
+    //   initialValue: algots.Bytes(),
+    // })
+    bytec_3 // "seller"
+    // smart_contracts/hello_world/contract.algo.ts:50
+    // receiver: this.seller.value,
+    app_global_get_ex
+    assert // check GlobalState exists
+    // smart_contracts/hello_world/contract.algo.ts:51
+    // amount: this.amount.value,
+    intc_0 // 0
+    // smart_contracts/hello_world/contract.algo.ts:15-18
+    // amount = algots.GlobalState<algots.uint64>({
+    //   key: 'amount',
+    //   initialValue: algots.Uint64(0),
+    // })
+    bytec_1 // "amount"
+    // smart_contracts/hello_world/contract.algo.ts:51
+    // amount: this.amount.value,
+    app_global_get_ex
+    assert // check GlobalState exists
+    itxn_field Amount
+    itxn_field Receiver
+    // smart_contracts/hello_world/contract.algo.ts:48-52
+    // algots.itxn
+    //   .payment({
+    //     receiver: this.seller.value,
+    //     amount: this.amount.value,
+    //   })
+    intc_1 // 1
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    // smart_contracts/hello_world/contract.algo.ts:48-53
+    // algots.itxn
+    //   .payment({
+    //     receiver: this.seller.value,
+    //     amount: this.amount.value,
+    //   })
+    //   .submit()
+    itxn_submit
+    // smart_contracts/hello_world/contract.algo.ts:20-23
+    // status = algots.GlobalState<algots.uint64>({
+    //   key: 'status',
+    //   initialValue: algots.Uint64(0),
+    // })
+    bytec_0 // "status"
+    // smart_contracts/hello_world/contract.algo.ts:55
+    // this.status.value = algots.Uint64(3)
+    pushint 3 // 3
+    app_global_put
+    // smart_contracts/hello_world/contract.algo.ts:45
+    // confirmReceipt(): string {
+    pushbytes 0x151f7c750009434f4d504c45544544
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts/hello_world/contract.algo.ts::HelloWorld.refundBuyer[routing]() -> void:
+refundBuyer:
+    // smart_contracts/hello_world/contract.algo.ts:61
+    // this.status.value === algots.Uint64(1) || this.status.value === algots.Uint64(5),
+    intc_0 // 0
+    // smart_contracts/hello_world/contract.algo.ts:20-23
+    // status = algots.GlobalState<algots.uint64>({
+    //   key: 'status',
+    //   initialValue: algots.Uint64(0),
+    // })
+    bytec_0 // "status"
+    // smart_contracts/hello_world/contract.algo.ts:61
+    // this.status.value === algots.Uint64(1) || this.status.value === algots.Uint64(5),
+    app_global_get_ex
+    assert // check GlobalState exists
+    intc_1 // 1
+    ==
+    bnz refundBuyer_bool_true@3
+    intc_0 // 0
+    // smart_contracts/hello_world/contract.algo.ts:20-23
+    // status = algots.GlobalState<algots.uint64>({
+    //   key: 'status',
+    //   initialValue: algots.Uint64(0),
+    // })
+    bytec_0 // "status"
+    // smart_contracts/hello_world/contract.algo.ts:61
+    // this.status.value === algots.Uint64(1) || this.status.value === algots.Uint64(5),
+    app_global_get_ex
+    assert // check GlobalState exists
+    intc_3 // 5
+    ==
+    bz refundBuyer_bool_false@4
+
+refundBuyer_bool_true@3:
+    intc_1 // 1
+
+refundBuyer_bool_merge@5:
+    // smart_contracts/hello_world/contract.algo.ts:60-63
+    // algots.assert(
+    //   this.status.value === algots.Uint64(1) || this.status.value === algots.Uint64(5),
+    //   'Refund not allowed'
+    // )
+    assert // Refund not allowed
+    // smart_contracts/hello_world/contract.algo.ts:65-70
+    // algots.itxn
+    //   .payment({
+    //     receiver: this.buyer.value,
+    //     amount: this.amount.value,
+    //   })
+    //   .submit()
+    itxn_begin
+    // smart_contracts/hello_world/contract.algo.ts:67
+    // receiver: this.buyer.value,
+    intc_0 // 0
+    // smart_contracts/hello_world/contract.algo.ts:5-8
+    // buyer = algots.GlobalState<algots.bytes>({
+    //   key: 'buyer',
+    //   initialValue: algots.Bytes(),
+    // })
+    bytec_2 // "buyer"
+    // smart_contracts/hello_world/contract.algo.ts:67
+    // receiver: this.buyer.value,
+    app_global_get_ex
+    assert // check GlobalState exists
+    // smart_contracts/hello_world/contract.algo.ts:68
+    // amount: this.amount.value,
+    intc_0 // 0
+    // smart_contracts/hello_world/contract.algo.ts:15-18
+    // amount = algots.GlobalState<algots.uint64>({
+    //   key: 'amount',
+    //   initialValue: algots.Uint64(0),
+    // })
+    bytec_1 // "amount"
+    // smart_contracts/hello_world/contract.algo.ts:68
+    // amount: this.amount.value,
+    app_global_get_ex
+    assert // check GlobalState exists
+    itxn_field Amount
+    itxn_field Receiver
+    // smart_contracts/hello_world/contract.algo.ts:65-69
+    // algots.itxn
+    //   .payment({
+    //     receiver: this.buyer.value,
+    //     amount: this.amount.value,
+    //   })
+    intc_1 // 1
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    // smart_contracts/hello_world/contract.algo.ts:65-70
+    // algots.itxn
+    //   .payment({
+    //     receiver: this.buyer.value,
+    //     amount: this.amount.value,
+    //   })
+    //   .submit()
+    itxn_submit
+    // smart_contracts/hello_world/contract.algo.ts:20-23
+    // status = algots.GlobalState<algots.uint64>({
+    //   key: 'status',
+    //   initialValue: algots.Uint64(0),
+    // })
+    bytec_0 // "status"
+    // smart_contracts/hello_world/contract.algo.ts:72
+    // this.status.value = algots.Uint64(4)
+    pushint 4 // 4
+    app_global_put
+    // smart_contracts/hello_world/contract.algo.ts:59
+    // refundBuyer(): string {
+    pushbytes 0x151f7c750008524546554e444544
+    log
+    intc_1 // 1
+    return
+
+refundBuyer_bool_false@4:
+    intc_0 // 0
+    b refundBuyer_bool_merge@5
+
+
+// smart_contracts/hello_world/contract.algo.ts::HelloWorld.raiseDispute[routing]() -> void:
+raiseDispute:
+    // smart_contracts/hello_world/contract.algo.ts:77
+    // algots.assert(this.status.value === algots.Uint64(2), 'Cannot dispute')
+    intc_0 // 0
+    // smart_contracts/hello_world/contract.algo.ts:20-23
+    // status = algots.GlobalState<algots.uint64>({
+    //   key: 'status',
+    //   initialValue: algots.Uint64(0),
+    // })
+    bytec_0 // "status"
+    // smart_contracts/hello_world/contract.algo.ts:77
+    // algots.assert(this.status.value === algots.Uint64(2), 'Cannot dispute')
+    app_global_get_ex
+    assert // check GlobalState exists
+    intc_2 // 2
+    ==
+    assert // Cannot dispute
+    // smart_contracts/hello_world/contract.algo.ts:20-23
+    // status = algots.GlobalState<algots.uint64>({
+    //   key: 'status',
+    //   initialValue: algots.Uint64(0),
+    // })
+    bytec_0 // "status"
+    // smart_contracts/hello_world/contract.algo.ts:78
+    // this.status.value = algots.Uint64(5)
+    intc_3 // 5
+    app_global_put
+    // smart_contracts/hello_world/contract.algo.ts:76
+    // raiseDispute(): string {
+    pushbytes 0x151f7c7500084449535055544544
+    log
+    intc_1 // 1
+    return
